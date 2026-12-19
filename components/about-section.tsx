@@ -96,13 +96,13 @@ export function AboutSection() {
             <div className="relative aspect-3/4 max-w-md mx-auto overflow-hidden rounded-2xl">
               {/* <Image
                 src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop&crop=face"
-                alt={personalInfo.name}
+                alt={`Portrait of ${personalInfo.name}`}
                 fill
                 className="object-cover rounded-2xl grayscale"
               /> */}
               <Image
                 src="/mithun_about.webp"
-                alt={personalInfo.name}
+                alt={`Portrait of ${personalInfo.name}`}
                 fill
                 className="object-cover rounded-2xl grayscale"
                 quality={85}

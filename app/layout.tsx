@@ -118,8 +118,6 @@ export default function RootLayout({
               },
               sameAs: [
                 personalInfo.github,
-                personalInfo.linkedin,
-                personalInfo.instagram,
                 personalInfo.medium,
               ],
               email: personalInfo.email,
