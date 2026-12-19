@@ -40,6 +40,10 @@ Open <http://localhost:3000>.
 
 The GitHub activity endpoint uses the public GitHub API and does not require a token. To provide an optional higher API rate limit, set `GITHUB_TOKEN` in a local `.env.local` file.
 
+### Crawler access
+
+`app/robots.ts` allows public pages for common crawlers, including Bingbot, and explicitly allows `OAI-SearchBot`. Set `GPTBOT_ACCESS=disallow` in the build environment to block GPTBot training crawls; when unset or set to another value, GPTBot is allowed. This setting is independent of OAI-SearchBot and takes effect after rebuilding and deploying.
+
 ## Validation and production
 
 ```sh

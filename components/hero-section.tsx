@@ -106,14 +106,14 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-linear-to-t from-muted/20 via-muted/10 to-transparent rounded-3xl" />
               {/* <Image
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop&crop=face"
-                alt={personalInfo.name}
+                alt={`Portrait of ${personalInfo.name}`}
                 fill
                 className="object-cover rounded-3xl grayscale hover:grayscale-0 transition-all duration-500"
                 priority
               /> */}
               <Image
                 src= "/mithun_hero.webp"
-                alt={personalInfo.name}
+                alt={`Portrait of ${personalInfo.name}`}
                 fill
                 className="object-cover rounded-3xl grayscale hover:grayscale-0 transition-all duration-500"
                 priority
