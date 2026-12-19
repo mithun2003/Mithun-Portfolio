@@ -11,7 +11,7 @@ export function ExperienceSection() {
       <div className="absolute inset-0 opacity-10 overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1920&h=1080&fit=crop"
-          alt=""
+          alt="A laptop displaying code on a desk"
           fill
           className="object-cover grayscale"
           sizes="100vw"
