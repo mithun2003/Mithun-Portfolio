@@ -1,5 +1,7 @@
+'use client'
+
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, BookOpen, Clock, Eye } from 'lucide-react'
+import { ArrowUpRight, BookOpen } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef } from 'react'
@@ -15,10 +17,9 @@ function BlogCard({ blog, index }: { blog: typeof blogs[0]; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.6, delay: index * 0.2 }}
-      whileHover={{ y: -10 }}
-      className="group relative"
+      className="relative"
     >
-      <Link href={blog.link} target="_blank" className="block hoverable">
+      <article>
         <div className="floating-card rounded-2xl overflow-hidden">
           {/* Image */}
           <div className="relative h-48 overflow-hidden">
@@ -26,18 +27,11 @@ function BlogCard({ blog, index }: { blog: typeof blogs[0]; index: number }) {
               src={blog.image}
               alt={blog.title}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-110"
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
             
-            {/* Read indicator */}
-            <motion.div
-              initial={{ scale: 0 }}
-              whileHover={{ scale: 1 }}
-              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-foreground/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            >
-              <ArrowUpRight className="w-5 h-5 text-background" />
-            </motion.div>
           </div>
           
           {/* Content */}
@@ -55,7 +49,7 @@ function BlogCard({ blog, index }: { blog: typeof blogs[0]; index: number }) {
             </div>
             
             {/* Title */}
-            <h3 className="text-xl font-semibold mb-3 line-clamp-2 group-hover:text-blue-400 transition-colors duration-300">
+            <h3 className="text-xl font-semibold mb-3 line-clamp-2">
               {blog.title}
             </h3>
             
@@ -64,21 +58,9 @@ function BlogCard({ blog, index }: { blog: typeof blogs[0]; index: number }) {
               {blog.excerpt}
             </p>
             
-            {/* Meta */}
-            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                {blog.readTime}
-              </span>
-              <span className="flex items-center gap-1">
-                <Eye className="w-3 h-3" />
-                {blog.views}
-              </span>
-              <span>{blog.date}</span>
-            </div>
           </div>
         </div>
-      </Link>
+      </article>
     </motion.div>
   )
 }
@@ -145,6 +127,7 @@ export function BlogSection() {
           <Link
             href={personalInfo.medium}
             target="_blank"
+            rel="noopener noreferrer"
             className="group relative inline-flex items-center gap-3 hoverable"
           >
             <motion.div
@@ -157,7 +140,7 @@ export function BlogSection() {
               <div className="absolute inset-[2px] bg-background rounded-full" />
               
               <span className="relative z-10 flex items-center gap-2 text-sm font-medium tracking-wider">
-                READ MORE ON MEDIUM
+                VISIT MEDIUM PROFILE
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}

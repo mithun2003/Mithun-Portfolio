@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { motion, useInView, useMotionValue, useSpring } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { certifications as CERTIFICATIONS, personalInfo } from '@/lib/data';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,11 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const FLOAT_WORDS = [
-  'Certified', 'Verified', '2025', 'Full Stack',
+  'Full Stack', 'Developer', 'Web', 'Applications',
   'Harvard', 'Meta', 'AWS', 'Python',
   'Engineering', 'Development', 'Backend', 'Frontend',
-  'Internship', 'PostgreSQL', 'Accredited', 'Remote',
-  'Awarded', 'Completed', '3+ Years', 'Production',
+  'Internship', 'PostgreSQL', 'Remote', 'Open Source',
+  'Creative', 'Curious', 'Learning', 'Production',
 ];
 
 function sr(seed: number) {
@@ -65,23 +65,24 @@ function MagneticBtn({ href }: { href: string }) {
   return (
     <motion.a
       href={href}
-      download
+      target="_blank"
+      rel="noopener noreferrer"
       style={{ x, y, display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        rawX.set((e.clientX - rect.left - rect.width / 2) * 0.32);
-        rawY.set((e.clientY - rect.top - rect.height / 2) * 0.32);
+      onMouseMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        rawX.set((event.clientX - rect.left - rect.width / 2) * 0.32);
+        rawY.set((event.clientY - rect.top - rect.height / 2) * 0.32);
       }}
       onMouseLeave={() => { rawX.set(0); rawY.set(0); }}
       className="group border border-white/20 px-8 py-4 text-white/60 hover:text-white hover:border-white/50 transition-colors duration-300 rounded-full"
       whileHover={{ backgroundColor: 'rgba(255,255,255,0.04)' }}
     >
       <span className="text-[0.65rem] tracking-[0.22em] uppercase font-medium">
-        Download Resume
+        View GitHub Profile
       </span>
-      <ArrowDownRight
+      <ArrowUpRight
         size={13}
-        className="group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform duration-200"
+        className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
       />
     </motion.a>
   );
@@ -93,13 +94,11 @@ function CertRow({
   hoveredIndex,
   onHover,
 }: {
-  cert: any;
+  cert: (typeof CERTIFICATIONS)[number];
   index: number;
   hoveredIndex: number | null;
   onHover: (i: number | null) => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-8%' });
   const isHovered = hoveredIndex === index;
   const isDimmed = hoveredIndex !== null && !isHovered;
   const rawX = useMotionValue(0);
@@ -107,7 +106,6 @@ function CertRow({
 
   return (
     <motion.div
-      ref={ref}
       animate={{ opacity: isDimmed ? 0.28 : 1 }}
       transition={{ duration: 0.4, ease: EASE }}
       className="border-b border-white/8 relative overflow-hidden"
@@ -118,10 +116,7 @@ function CertRow({
         transition={{ duration: 0.3, ease: EASE }}
       />
 
-      <a
-        href={cert.file}
-        target="_blank"
-        rel="noopener noreferrer"
+      <div
         className="group flex items-center gap-4 lg:gap-10 py-7 lg:py-9 w-full pl-4"
         onMouseEnter={() => { onHover(index); rawX.set(8); }}
         onMouseLeave={() => { onHover(null); rawX.set(0); }}
@@ -157,12 +152,6 @@ function CertRow({
           {cert.issuer}
         </motion.span>
 
-        <span
-          className="text-[0.58rem] tracking-[0.18em] uppercase text-white/20 font-medium shrink-0 tabular-nums hidden sm:block"
-        >
-          {cert.year}
-        </span>
-
         <motion.div
           className="shrink-0 w-8 h-8 flex items-center justify-center border border-white/10 rounded-sm"
           animate={{
@@ -175,13 +164,10 @@ function CertRow({
             animate={{ x: isHovered ? 1 : 0, y: isHovered ? -1 : 0 }}
             transition={{ duration: 0.2, ease: EASE }}
           >
-            <ArrowUpRight
-              size={12}
-              className="text-white/30 group-hover:text-white/80 transition-colors duration-200"
-            />
+            <span aria-hidden="true" className="text-white/30">•</span>
           </motion.div>
         </motion.div>
-      </a>
+      </div>
     </motion.div>
   );
 }
@@ -189,11 +175,9 @@ function CertRow({
 export function CredentialsSection() {
   const sectionRef   = useRef<HTMLElement>(null);
   const lineRef      = useRef<HTMLDivElement>(null);
-  const resumeRef    = useRef<HTMLDivElement>(null);
   const sectionInView = useInView(sectionRef, { once: true, margin: '-12%' });
-  const resumeInView  = useInView(resumeRef,  { once: true, margin: '-8%'  });
   const [hoveredCert, setHoveredCert] = useState<number | null>(null);
-  const floatItems = useMemo(buildFloatItems, []);
+  const floatItems = useMemo(() => buildFloatItems(), []);
 
   useEffect(() => {
     if (!sectionRef.current || !lineRef.current) return;
@@ -314,13 +298,7 @@ export function CredentialsSection() {
           </span>
         </h2>
 
-        <motion.div
-          ref={resumeRef}
-          className="relative border border-white/10 p-8 sm:p-12 mb-20 overflow-hidden rounded-2xl"
-          initial={{ opacity: 0, y: 28 }}
-          animate={resumeInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.85, ease: EASE }}
-        >
+        <div className="relative border border-white/10 p-8 sm:p-12 mb-20 overflow-hidden rounded-2xl">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -331,14 +309,14 @@ export function CredentialsSection() {
           <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="flex flex-col gap-5">
               <span className="text-[0.55rem] tracking-[0.3em] uppercase text-white/22 font-medium">
-                Resume · PDF · 2024
+                Developer Profile
               </span>
 
               <div className="overflow-hidden">
                 <motion.h3
                   className="font-black text-white tracking-tight leading-[0.92] text-4xl sm:text-6xl"
                   initial={{ y: '110%' }}
-                  animate={resumeInView ? { y: 0 } : {}}
+                  animate={{ y: 0 }}
                   transition={{ delay: 0.22, duration: 0.75, ease: EASE }}
                 >
                   {personalInfo.name}
@@ -346,7 +324,7 @@ export function CredentialsSection() {
               </div>
 
               <p className="text-white/35 italic font-mono text-lg sm:text-xl">
-                {personalInfo.role} — 3+ years · Remote
+                {personalInfo.role} · {personalInfo.location}
               </p>
 
               <div className="flex flex-wrap gap-2 mt-1">
@@ -355,7 +333,7 @@ export function CredentialsSection() {
                     key={tag}
                     className="border border-white/12 text-white/28 text-[0.52rem] tracking-[0.16em] uppercase px-2.5 py-1 rounded-full"
                     initial={{ opacity: 0, y: 6 }}
-                    animate={resumeInView ? { opacity: 1, y: 0 } : {}}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.52 + i * 0.06, duration: 0.38, ease: EASE }}
                   >
                     {tag}
@@ -367,11 +345,12 @@ export function CredentialsSection() {
             <motion.div
               className="shrink-0"
               initial={{ opacity: 0, x: 20 }}
-              animate={resumeInView ? { opacity: 1, x: 0 } : {}}
+              animate={sectionInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.5, duration: 0.6, ease: EASE }}
             >
-              <MagneticBtn href="/resume.pdf" />
+              <MagneticBtn href={personalInfo.github} />
             </motion.div>
+
           </div>
 
           <div className="absolute top-0 right-0 pointer-events-none">
@@ -382,7 +361,7 @@ export function CredentialsSection() {
             <div className="absolute bottom-0 left-0 w-px h-10 bg-white/18" />
             <div className="absolute bottom-0 left-0 w-10 h-px bg-white/18" />
           </div>
-        </motion.div>
+        </div>
 
         <div>
           <div className="flex items-center gap-4 mb-8">

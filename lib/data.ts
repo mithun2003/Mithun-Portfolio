@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Instagram, MessageCircle, ExternalLink, LucideIcon } from 'lucide-react'
+import { Github, Linkedin, Instagram, MessageCircle, type LucideIcon } from 'lucide-react'
 
 export interface NavLink {
   name: string
@@ -9,11 +9,10 @@ export interface Project {
   id: number
   title: string
   category: string
-  year: string
   description: string
   tech: string[]
   image: string
-  link: string
+  link?: string
 }
 
 export interface Experience {
@@ -29,21 +28,12 @@ export interface SkillCategory {
   skills: string[]
 }
 
-export interface Stat {
-  value: string
-  label: string
-}
-
 export interface Blog {
   id: number
   title: string
   excerpt: string
-  date: string
-  readTime: string
-  views: string
   tags: string[]
   image: string
-  link: string
 }
 
 export interface SocialLink {
@@ -75,7 +65,7 @@ export const navLinks: NavLink[] = [
   { name: 'WORK', href: '#work' },
   { name: 'ABOUT', href: '#about' },
   { name: 'EXPERIENCE', href: '#experience' },
-  { name: 'SKILLS', href: '#skills' },
+  { name: 'SKILLS', href: '#stack' },
   { name: 'GIT', href: '#github' },
   { name: 'CONTACT', href: '#contact' },
 ]
@@ -87,9 +77,8 @@ export const projects: Project[] = [
     id: 1,
     title: 'ArtistKashi',
     category: 'E-COMMERCE / ART',
-    year: '2024',
-    description: 'A premium platform for artists to showcase and sell their work. Features include high-resolution image galleries, secure payments, and personalized artist profiles.',
-    tech: ['REACT', 'NODE.JS', 'MONGODB', 'STRIPE'],
+    description: 'A full-stack foundation for art education and curated painting commerce, built with a Next.js frontend and FastAPI backend.',
+    tech: ['NEXT.JS', 'FASTAPI', 'TAILWIND CSS'],
     image: '/artistkashi-hero.webp' ,
     link: 'https://github.com/mithun2003/artistkashi',
   },
@@ -97,19 +86,17 @@ export const projects: Project[] = [
     id: 2,
     title: 'SignSync',
     category: 'AI / ACCESSIBILITY',
-    year: '2024',
-    description: 'Full-stack Angular 21 application bridging communication gaps between sign language users and others. Uses MediaPipe for real-time ASL gesture detection (A-Z) with 90%+ confidence, text-to-sign translation, and voice feedback.',
-    tech: ['ANGULAR', 'MEDIAPIPE', 'TAILWIND V4', 'NODE.JS'],
+    description: 'A sign language application organized as separate Angular frontend and FastAPI backend repositories.',
+    tech: ['ANGULAR', 'FASTAPI', 'DOCKER'],
     image: '/signsync-hero.webp',
-    link: 'https://github.com/mithun2003/SignSyn'
+    link: 'https://github.com/mithun2003/SignSync'
   },
   {
     id: 3,
     title: 'Gamma AI Watermark Remover',
     category: 'AI / IMAGE PROCESSING',
-    year: '2024',
-    description: 'Advanced AI tool powered by deep learning models to intelligently identify and remove watermarks from images while preserving quality.',
-    tech: ['PYTHON', 'PYTORCH', 'FASTAPI', 'OPENCV'],
+    description: 'A FastAPI web application that detects and removes Gamma branding from PDF files.',
+    tech: ['PYTHON', 'FASTAPI', 'PYMUPDF'],
     image: '/watermark-hero.webp',
     link: 'https://github.com/mithun2003/gamma-ai-watermark-remover',
   },
@@ -117,21 +104,13 @@ export const projects: Project[] = [
     id: 4,
     title: 'AI Tuberculosis Detector',
     category: 'AI / HEALTHCARE',
-    year: '2024',
-    description: 'Deep learning model using CNNs to detect tuberculosis from chest X-ray images with high precision. Featured as a CS50x final project.',
-    tech: ['PYTHON', 'FASTAPI', 'PYTORCH', 'REACT'],
+    description: 'A tuberculosis screening web application that predicts probability from chest X-rays, with a FastAPI backend and HTML, CSS, and JavaScript frontend.',
+    tech: ['PYTHON', 'FASTAPI', 'JAVASCRIPT'],
     image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop',
     link: 'https://github.com/mithun2003/ai-tuberculosis-detection',
   },
 ]
  
-export const stats: Stat[] = [
-  { value: '3+', label: 'YEARS OF DEV' },
-  { value: '25+', label: 'PROJECTS DONE' },
-  { value: '12+', label: 'TECH STACKS' },
-  { value: '800+', label: 'GITHUB COMMITS' },
-]
-
 export const experiences: Experience[] = [
   {
     year: '2024 - 2028',
@@ -192,22 +171,16 @@ export const certifications = [
     num: '01',
     title: 'CS50x: Introduction to Computer Science',
     issuer: 'Harvard University',
-    year: '2023',
-    file: '#',
   },
   {
     num: '02',
     title: 'Meta Front-End Developer Professional Certificate',
     issuer: 'Meta',
-    year: '2024',
-    file: '#',
   },
   {
     num: '03',
     title: 'AWS Certified Cloud Practitioner',
     issuer: 'Amazon Web Services',
-    year: '2024',
-    file: '#',
   },
 ];
 
@@ -221,34 +194,22 @@ export const blogs: Blog[] = [
     id: 1,
     title: 'AI in Healthcare: Detecting Tuberculosis with Deep Learning',
     excerpt: 'Exploring the challenges and successes of building a TB detection system using CNNs and medical datasets.',
-    date: 'March 10, 2024',
-    readTime: '12 min read',
-    views: '4.2K',
     tags: ['AI', 'Healthcare', 'Python'],
     image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=500&fit=crop',
-    link: 'https://mithun003.medium.com/',
   },
   {
     id: 2,
     title: 'Building Scalable APIs with FastAPI 2.0',
     excerpt: 'Deep dive into asynchronous patterns, database migrations, and performance optimization in modern Python web development.',
-    date: 'Feb 15, 2024',
-    readTime: '8 min read',
-    views: '2.8K',
     tags: ['FastAPI', 'Python', 'Backend'],
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop',
-    link: 'https://mithun003.medium.com/',
   },
   {
     id: 3,
     title: 'Intelligent Image Processing with Gamma AI',
     excerpt: 'How we used deep learning to create a precise watermark removal tool that maintains image integrity.',
-    date: 'Jan 20, 2024',
-    readTime: '6 min read',
-    views: '1.5K',
     tags: ['AI', 'Python', 'Image Processing'],
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=500&fit=crop',
-    link: 'https://mithun003.medium.com/',
   },
 ]
 
@@ -263,7 +224,7 @@ export const footerLinks: NavLink[] = [
   { name: 'ABOUT', href: '#about' },
   { name: 'PROJECTS', href: '#work' },
   { name: 'EXPERIENCE', href: '#experience' },
-  { name: 'SKILLS', href: '#skills' },
+  { name: 'SKILLS', href: '#stack' },
   { name: 'GIT STATS', href: '#github' },
   { name: 'CONTACT', href: '#contact' },
 ]
