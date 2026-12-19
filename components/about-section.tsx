@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Github, Linkedin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { stats, personalInfo } from '@/lib/data'
+import { personalInfo } from '@/lib/data'
 
 export function AboutSection() {
   return (
@@ -31,22 +31,6 @@ export function AboutSection() {
         >
           About<span className="text-muted-foreground">Me</span>
         </motion.h2>
-
-        {/* Stats grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20"
-        >
-          {stats.map((stat, index) => (
-            <div key={index} className="text-center md:text-left">
-              <p className="text-4xl md:text-5xl font-bold gradient-text">{stat.value}</p>
-              <p className="text-xs tracking-widest text-muted-foreground mt-2">{stat.label}</p>
-            </div>
-          ))}
-        </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Content */}

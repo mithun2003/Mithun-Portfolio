@@ -3,7 +3,11 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { CursorFollower } from '@/components/cursor-follower'
 import { FloatingParticles } from '@/components/floating-particles'
+import { personalInfo } from '@/lib/data'
 import './globals.css'
+
+const siteTitle = 'Mithun Thomas | Full Stack Developer'
+const siteDescription = 'Portfolio of Mithun Thomas, a full stack developer based in Kerala, India, building web applications and AI-integrated solutions.'
 
 const geist = Geist({
   subsets: ["latin"],
@@ -22,8 +26,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mithunthomas.vercel.app'),
-  title: 'Mithun Thomas — Full Stack Developer & AI Specialist',
-  description: 'Full Stack Developer specializing in building modern web applications with React, Next.js, Node.js, and AI integration. Based in Kerala, India. Available for remote work worldwide.',
+  title: siteTitle,
+  description: siteDescription,
   keywords: [
     'Full Stack Developer',
     'React Developer',
@@ -42,11 +46,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Mithun Thomas', url: 'https://mithunthomas.vercel.app' }],
   creator: 'Mithun Thomas',
   publisher: 'Mithun Thomas',
-  formatDetection: {
-    email: true,
-    address: true,
-    telephone: true,
-  },
   robots: {
     index: true,
     follow: true,
@@ -59,22 +58,17 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://mithunthomas.vercel.app',
-    languages: {
-      'en-US': 'https://mithunthomas.vercel.app',
-    },
+    canonical: '/',
   },
   openGraph: {
-    title: 'Mithun Thomas — Full Stack Developer & AI Specialist',
-    description: 'Full Stack Developer specializing in building modern web applications with React, Next.js, Node.js, and AI integration.',
+    title: siteTitle,
+    description: siteDescription,
     type: 'website',
     url: 'https://mithunthomas.vercel.app',
     siteName: 'Mithun Thomas',
     images: [
       {
         url: 'https://mithunthomas.vercel.app/mithun_hero.webp',
-        width: 1200,
-        height: 630,
         alt: 'Mithun Thomas - Full Stack Developer',
       },
     ],
@@ -82,10 +76,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mithun Thomas — Full Stack Developer & AI Specialist',
-    description: 'Full Stack Developer specializing in building modern web applications with React, Next.js, and AI.',
+    title: siteTitle,
+    description: siteDescription,
     images: ['https://mithunthomas.vercel.app/mithun_hero.webp'],
-    creator: '@mithun_thomas._',
   },
   icons: {
     icon: '/favicon.ico',
@@ -113,48 +106,39 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
-              name: 'Mithun Thomas',
+              '@id': 'https://mithunthomas.vercel.app/#person',
+              name: personalInfo.name,
               url: 'https://mithunthomas.vercel.app',
               image: 'https://mithunthomas.vercel.app/mithun_hero.webp',
-              description: 'Full Stack Developer specializing in building modern web applications with React, Next.js, Node.js, and AI integration.',
-              jobTitle: 'Full Stack Developer',
-              location: {
+              description: personalInfo.bio,
+              jobTitle: personalInfo.role,
+              homeLocation: {
                 '@type': 'Place',
                 name: 'Kerala, India',
               },
               sameAs: [
-                'https://github.com/mithun2003',
-                'https://www.linkedin.com/in/mithunthomas3897/',
-                'https://twitter.com/mithun_thomas._',
-                'https://www.instagram.com/mithun_thomas._/',
+                personalInfo.github,
+                personalInfo.linkedin,
+                personalInfo.instagram,
+                personalInfo.medium,
               ],
-              email: 'mithunthomas3897@gmail.com',
-              telephone: '+91 9895493897',
+              email: personalInfo.email,
+              telephone: personalInfo.phone,
             }),
           }}
         />
-        {/* Alternative JSON-LD for Portfolio */}
+        {/* Website structured data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'Mithun Thomas - Full Stack Developer',
+              '@id': 'https://mithunthomas.vercel.app/#website',
+              name: siteTitle,
               url: 'https://mithunthomas.vercel.app',
-              description: 'Portfolio of Mithun Thomas, Full Stack Developer',
-              author: {
-                '@type': 'Person',
-                name: 'Mithun Thomas',
-              },
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: {
-                  '@type': 'EntryPoint',
-                  urlTemplate: 'https://mithunthomas.vercel.app/?q={search_term_string}',
-                },
-                'query-input': 'required name=search_term_string',
-              },
+              description: siteDescription,
+              author: { '@id': 'https://mithunthomas.vercel.app/#person' },
             }),
           }}
         />

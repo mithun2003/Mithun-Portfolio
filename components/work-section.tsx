@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
-import { projects as PROJECTS } from '@/lib/data';
+import { projects as PROJECTS, type Project } from '@/lib/data';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -177,7 +177,7 @@ function BackgroundCanvas() {
   );
 }
 
-function ProjectCard({ project, align }: { project: any; align: 'left' | 'right' }) {
+function ProjectCard({ project, align }: { project: Project; align: 'left' | 'right' }) {
   const right = align === 'right';
   return (
     <div
@@ -211,7 +211,7 @@ function ProjectCard({ project, align }: { project: any; align: 'left' | 'right'
           textAlign: right ? 'right' : 'left',
         }}
       >
-        {project.category}&nbsp;·&nbsp;{project.year}
+        {project.category}
       </p>
 
       <h3
@@ -266,7 +266,7 @@ function ProjectCard({ project, align }: { project: any; align: 'left' | 'right'
         ))}
       </div>
 
-      {project.link && project.link !== '#' && (
+      {project.link && (
         <div style={{ display: 'flex', justifyContent: right ? 'flex-end' : 'flex-start' }}>
           <a
             href={project.link}
@@ -546,7 +546,6 @@ export function WorkSection() {
                         className="object-cover"
                         quality={90}
                         sizes="(max-width: 768px) 90vw, 1400px"
-                        priority
                       />
                       <div
                         style={{

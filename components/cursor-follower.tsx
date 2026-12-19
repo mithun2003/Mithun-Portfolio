@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export function CursorFollower() {
-  const [isClient, setIsClient] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
   
@@ -16,12 +15,8 @@ export function CursorFollower() {
   const cursorYSpring = useSpring(cursorY, springConfig)
   
   useEffect(() => {
-    // Only run on client
-    setIsClient(true)
-    
     // Hide on touch devices
     if ('ontouchstart' in window) {
-      setIsClient(false)
       return
     }
     
@@ -66,11 +61,6 @@ export function CursorFollower() {
       document.removeEventListener('mouseout', handleHoverEnd)
     }
   }, [cursorX, cursorY])
-  
-  // Don't render on server or touch devices
-  if (!isClient) {
-    return null
-  }
   
   return (
     <>

@@ -119,7 +119,6 @@ export function HeroSection() {
                 priority
                 quality={85}
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
-                fetchPriority="high"
               />
             </div>
           </motion.div>
@@ -145,7 +144,7 @@ export function HeroSection() {
         className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block"
       >
         <span className="text-xs tracking-widest text-muted-foreground [writing-mode:vertical-rl] rotate-180">
-          FULL STACK · 3+ YEARS · REMOTE
+          FULL STACK · REMOTE
         </span>
       </motion.div>
     </section>

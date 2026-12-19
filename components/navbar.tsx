@@ -167,6 +167,8 @@ export function Navbar() {
               boxShadow: '0 6px 28px rgba(0,0,0,0.40)',
             }}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? 'mobile-navigation' : undefined}
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -185,11 +187,13 @@ export function Navbar() {
         {/* Mobile drawer */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
+            <motion.nav
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
               className="fixed inset-0 top-0 bg-black/95 backdrop-blur-2xl pt-24 px-6 pb-20 flex flex-col pointer-events-auto overflow-y-auto z-40"
               onClick={() => setMobileOpen(false)}
             >
@@ -228,7 +232,7 @@ export function Navbar() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </motion.nav>
           )}
         </AnimatePresence>
       </div>
