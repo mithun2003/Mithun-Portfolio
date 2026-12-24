@@ -44,6 +44,7 @@ export interface SocialLink {
 
 export const personalInfo = {
   name: 'Mithun Thomas',
+  alternateName: 'Mithun Thomas Thottathil',
   firstName: 'MITHUN',
   lastName: 'THOMAS',
   role: 'Full Stack Developer',
@@ -53,12 +54,14 @@ export const personalInfo = {
   location: 'Kerala, India',
   availability: 'AVAILABLE FOR WORK',
   workType: 'REMOTE · WORLDWIDE',
-  bio: 'Full Stack Developer specializing in building high-performance web applications and AI-integrated solutions.',
+  bio: 'Computer Science student and Full Stack Developer interested in software engineering, backend development, web technologies, and AI.',
   aboutDetailed: 'Based in Kerala, India, I specialize in building end-to-end applications with a focus on modern web technologies like React, FastAPI, and Node.js. My journey in tech is driven by a passion for solving complex problems and creating seamless user experiences. Currently pursuing my B.Tech in Computer Science at the College of Engineering, Kottarakkara, I have already worked on diverse projects ranging from FinTech solutions to AI-powered image processing.',
   github: 'https://github.com/mithun2003',
   linkedin: 'https://www.linkedin.com/in/mithunthomas3897/',
-  medium: 'https://mithun003.medium.com/',
-  instagram: 'https://www.instagram.com/_mithun_thomas____/',
+  medium: 'https://medium.com/@mithun003',
+  x: 'https://x.com/mithun_thomas_',
+  instagram: 'https://www.instagram.com/mithun_thomas___/',
+  facebook: 'https://www.facebook.com/mithunthomas003',
 }
 
 export const navLinks: NavLink[] = [
