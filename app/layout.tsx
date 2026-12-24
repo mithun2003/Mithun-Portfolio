@@ -7,7 +7,9 @@ import { personalInfo } from '@/lib/data'
 import './globals.css'
 
 const siteTitle = 'Mithun Thomas | Full Stack Developer'
-const siteDescription = 'Portfolio of Mithun Thomas, a full stack developer based in Kerala, India, building web applications and AI-integrated solutions.'
+const siteUrl = 'https://mithunthomas.vercel.app'
+const siteRoot = `${siteUrl}/`
+const siteDescription = 'Mithun Thomas is a Computer Science student and Full Stack Developer interested in software engineering, backend development, web technologies, and AI.'
 
 const geist = Geist({
   subsets: ["latin"],
@@ -25,7 +27,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mithunthomas.vercel.app'),
+  metadataBase: new URL(siteRoot),
   title: siteTitle,
   description: siteDescription,
   keywords: [
@@ -58,18 +60,18 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: '/',
+    canonical: siteUrl,
   },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     type: 'website',
-    url: 'https://mithunthomas.vercel.app',
+    url: siteUrl,
     siteName: 'Mithun Thomas',
     images: [
       {
-        url: 'https://mithunthomas.vercel.app/mithun_hero.webp',
-        alt: 'Mithun Thomas - Full Stack Developer',
+        url: `${siteRoot}mithun_hero.webp`,
+        alt: 'Portrait of Mithun Thomas',
       },
     ],
     locale: 'en_US',
@@ -78,7 +80,13 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['https://mithunthomas.vercel.app/mithun_hero.webp'],
+    creator: '@mithun_thomas_',
+    images: [
+      {
+        url: `${siteRoot}mithun_hero.webp`,
+        alt: 'Portrait of Mithun Thomas',
+      },
+    ],
   },
   icons: {
     icon: '/favicon.ico',
@@ -87,7 +95,7 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   verification: {
-    google: 'googled1a6ace907b7a17c',
+    google: 'googleb7382d2566b3135d',
   },
 }
 
@@ -106,10 +114,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
-              '@id': 'https://mithunthomas.vercel.app/#person',
+              '@id': `${siteRoot}#person`,
               name: personalInfo.name,
-              url: 'https://mithunthomas.vercel.app',
-              image: 'https://mithunthomas.vercel.app/mithun_hero.webp',
+              alternateName: personalInfo.alternateName,
+              url: siteUrl,
+              image: `${siteRoot}mithun_hero.webp`,
               description: personalInfo.bio,
               jobTitle: personalInfo.role,
               homeLocation: {
@@ -117,11 +126,14 @@ export default function RootLayout({
                 name: 'Kerala, India',
               },
               sameAs: [
+                siteRoot,
                 personalInfo.github,
+                personalInfo.linkedin,
                 personalInfo.medium,
+                personalInfo.x,
+                personalInfo.instagram,
+                personalInfo.facebook,
               ],
-              email: personalInfo.email,
-              telephone: personalInfo.phone,
             }),
           }}
         />
@@ -132,11 +144,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              '@id': 'https://mithunthomas.vercel.app/#website',
+              '@id': `${siteRoot}#website`,
               name: siteTitle,
-              url: 'https://mithunthomas.vercel.app',
+              url: siteUrl,
               description: siteDescription,
-              author: { '@id': 'https://mithunthomas.vercel.app/#person' },
+              author: { '@id': `${siteRoot}#person` },
             }),
           }}
         />

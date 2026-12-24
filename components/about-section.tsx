@@ -54,6 +54,16 @@ export function AboutSection() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-muted-foreground leading-relaxed"
             >
+              I&apos;m Mithun Thomas, also known on social platforms as Mithun Thomas Thottathil. I&apos;m a Computer Science student and Full Stack Developer.
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-muted-foreground leading-relaxed"
+            >
               {personalInfo.aboutDetailed}
             </motion.p>
 
